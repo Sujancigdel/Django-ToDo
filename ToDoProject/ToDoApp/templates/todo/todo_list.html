@@ -1,0 +1,28 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<a class="btn btn-primary mb-3" href="{% url 'create' %}">Add To-Do</a>
+
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for todo in todos %}
+    <tr>
+      <td>{{ todo.Name }}</td>
+      <td>{% if todo.status %}Yes{% else %}No{% endif %}</td>
+      <td>
+        <a class="btn btn-sm btn-secondary" href="{% url 'edit' todo.pk %}">Edit</a>
+        <a class="btn btn-sm btn-warning" href="{% url 'replace' todo.pk %}">replace</a>
+        <form method="post" action="{% url 'delete' todo.pk %}" style="display:inline">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No to-dos yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

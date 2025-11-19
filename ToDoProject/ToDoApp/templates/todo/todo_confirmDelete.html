@@ -1,0 +1,11 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+<p>Delete todo: <strong>{{ todo.Name }}</strong>?</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Yes delete</button>
+  <a class="btn btn-secondary" href="{% url 'todo list' %}">Cancel</a>
+</form>
+{% endblock %}
